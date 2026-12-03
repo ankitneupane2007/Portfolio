@@ -15,7 +15,7 @@
     <header>
         <nav class="navbar" id="navbar">
             <div class="top flex-1  ">
-                <a href="#" class="logo">mr. <span>ankit</span>neupane</a>
+                <a href="#home" class="logo">mr. <span>ankit</span>neupane</a>
 
                 <div class="menu" id="menu">
                     <span></span>
@@ -28,19 +28,17 @@
                 <ul class="list">
                     <li class="underline"><a href="#home">Home</a></li>
                     <li class="underline"><a href="#about">About</a></li>
-                    <li class="underline"><a href="#services">Serivces</a></li>
+                    <li class="underline"><a href="#services">Services</a></li>
                     <li class="underline"><a href="#work">Work</a></li>
                     <li class="underline"><a href="#contact">Contact</a></li>
                 </ul>
             </div>
-
-            <a href="#" class="nav-btn">Find me</a>
         </nav>
     </header>
 
     <section class="hero" id="home">
         <div class="left flex">
-            <p class="small-text"><span></span> Available for opportunities.</p>
+            <p class="hello-eyebrow">Hello,</p>
             <h1 class=" main-text" id="typewriter">I'm <span class="word">Ankit Neupane. </span></h1>
             <p class="para">I’m a <span class="change" id="change">web developer</span> who turns ideas into clean,
                 responsive, and user-friendly websites. I focus on crafting experiences that are fast, accessible, and
@@ -49,8 +47,8 @@
             </p>
 
             <div class="buttons flex">
-                <div class="hero-btn btn-1">View Projects</div>
-                <div class="hero-btn btn-2">Contact Me</div>
+                <a href="#work" class="hero-btn btn-1">View Projects</a>
+                <a href="#contact" class="hero-btn btn-2">Contact Me</a>
             </div>
 
             <div class="bottom-icons">
@@ -174,15 +172,16 @@
             </div>
         </div>
 
-
-
+        <a href="#about" class="scroll-down" aria-label="Scroll to About section">
+            <span>Scroll</span>
+            <i class="fa-solid fa-arrow-down"></i>
+        </a>
     </section>
 
 
     <section id="about" class="about">
         <div class="section-stuffs flex">
-            <div class="main-section-title">Turning ideas into <span class="prim-color">digital experiences.
-                </span> <span class="cursor"></span></div>
+
             <h2 class="heading">About Me </h2>
         </div>
 
@@ -260,9 +259,6 @@
         <div class="service-stuff flex">
 
             <h2 class="heading">Services</h2>
-            <p class="section-stuff-para">From clean, responsive frontends to full-stack applications,
-                I craft digital solutions that are fast, reliable, and tailored to your needs — so you can
-                focus on your business while I handle the code.</p>
 
             <div class="main-service-grid">
                 <div class="service-card flex">
@@ -326,8 +322,6 @@
     <section class="works" id="work">
         <div class="section-stuffs flex">
             <h2 class="heading">SELECTED WORK</h2>
-            <p class="section-stuff-para">A collection of projects where I turn ideas into functional, responsive, and
-                thoughtfully designed web experiences.</p>
         </div>
 
 
@@ -341,7 +335,7 @@
                 </div>
 
                 <div class="work-type">Full Stack</div>
-                <div class="work-title"> School Management System </div>
+                <div class="work-title">School Management System</div>
 
                 <div class="work-down flex">
                     <p class="work-para"> A complete platform to manage school content, notices, and administration —
@@ -352,38 +346,6 @@
                         <span class="work-skill">JS</span>
                     </div>
 
-                    <a href="#" class="work-button">
-                        <span>View Project</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-
-            </div>
-
-
-
-            <div class="work-card flex">
-                <div class="work-image">
-                    <span class="work-num">02</span>
-
-                </div>
-
-                <div class="work-type">Frontend</div>
-                <div class="work-title"> mr.ankitneupane | Portfolio </div>
-
-                <div class="work-down flex">
-                    <p class="work-para"> A personal portfolio website showcasing my projects, skills, and services
-                        with a clean, modern, and fully responsive design. </p>
-                    <div class="skills-used flex">
-                        <span class="work-skill">HTML</span>
-                        <span class="work-skill">CSS</span>
-                        <span class="work-skill">JS</span>
-                    </div>
-
-                    <a href="#" class="work-button">
-                        <span>View Project</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
                 </div>
 
             </div>
@@ -408,10 +370,6 @@
                         <span class="work-skill">JS</span>
                     </div>
 
-                    <a href="#" class="work-button">
-                        <span>View Project</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
                 </div>
 
             </div>
@@ -445,13 +403,13 @@
                             </div>
                         </a>
 
-                        <a href="#" class="contact-item flex">
+                        <div class="contact-item flex">
                             <span class="contact-icon"><i class="fa-solid fa-location-dot"></i></span>
                             <div>
                                 <p class="cm-label">Location</p>
                                 <p class="cm-value">Kathmandu, Nepal</p>
                             </div>
-                        </a>
+                        </div>
 
                         <div class="contact-social">
                         <a href="https://www.instagram.com/mr.ankitneupane" class="contact-social-icon"
@@ -531,7 +489,7 @@
 
     <footer class="footer">
         <div class="footer-top flex">
-            <a href="#" class="footer-logo">mr. <span>ankit</span>neupane</a>
+            <a href="#home" class="footer-logo">mr. <span>ankit</span>neupane</a>
 
             <ul class="footer-nav">
                 <li><a href="#home">Home</a></li>
@@ -613,6 +571,8 @@
         const backToTop = document.getElementById("backToTop");
 
         window.addEventListener("scroll", function () {
+            navbar.classList.toggle("scrolled", window.scrollY > 20);
+
             if (window.scrollY > 1000) {
                 backToTop.classList.add("visible");
             } else {

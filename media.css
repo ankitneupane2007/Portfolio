@@ -15,7 +15,7 @@
         height: var(--space-12);
         overflow: hidden;
         font-size: 14px;
-        padding: var(--space-2) var(--space-4);
+        padding: var(--space-2) var(--space-6);
     }
 
     .top {
@@ -29,10 +29,6 @@
         width: 100%;
     }
 
-    .nav-btn {
-        margin: 5px;
-    }
-
     .menu {
         display: block;
     }
@@ -41,11 +37,14 @@
         flex-direction: column;
         margin: var(--space-4) var(--space-0);
         gap: var(--space-5);
+        align-items: flex-end;
+        text-align: right;
     }
 
 
     .hero {
         grid-template-columns: 1fr;
+        min-height: 100svh;
     }
 
     .hero .left,
@@ -53,8 +52,18 @@
         margin-top: var(--space-12);
     }
 
-    .small-text {
-        font-size: 11px;
+    .word {
+        color: var(--color-primary);
+        font-size: 1.12em;
+    }
+
+    .word::before {
+        content: none;
+        animation: none;
+    }
+
+    .hello-eyebrow {
+        font-size: 16px;
     }
 
     .para {
@@ -127,6 +136,10 @@
         padding: var(--space-5);
     }
 
+    .service-card:hover {
+        height: 300px;
+    }
+
     .service-title {
         font-size: var(--text-lg);
     }
@@ -135,9 +148,6 @@
         font-size: var(--text-xl);
     }
 
-    .service-card:hover {
-        height: 300px;
-    }
 
 
     /* Works */
