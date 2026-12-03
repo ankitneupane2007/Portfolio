@@ -1546,6 +1546,58 @@ ul li a:hover {
     border-color: var(--color-primary);
 }
 
+.work-project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    margin-top: 16px;
+    padding: 8px 12px;
+    border: 1px solid var(--color-primary);
+    border-radius: 4px;
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        color 0.25s ease,
+        background-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.work-project-link i {
+    transition: transform 0.25s ease;
+}
+
+.work-project-link:hover,
+.work-project-link:focus-visible {
+    color: var(--color-bg);
+    background-color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+.work-project-link:hover i,
+.work-project-link:focus-visible i {
+    transform: translateX(3px);
+}
+
+.work-project-link:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .work-project-link,
+    .work-project-link i,
+    .work-project-link:hover,
+    .work-project-link:focus-visible,
+    .work-project-link:hover i,
+    .work-project-link:focus-visible i {
+        transition: none;
+        transform: none;
+    }
+}
+
 
 
 
