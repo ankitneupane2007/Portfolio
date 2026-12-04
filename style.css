@@ -734,7 +734,9 @@ ul li a:hover {
 .code-editor-body {
     width: 80%;
     border-radius: 20px;
-    background-color: #281428;
+    background-color: #ffffff;
+    border: 1px solid #d0d7de;
+    color: #24292f;
 }
 
 @keyframes editor-float {
@@ -776,8 +778,8 @@ ul li a:hover {
 
     position: relative;
 
-    background: #15171b;
-    border-bottom: 1px solid #25282d;
+    background: #f6f8fa;
+    border-bottom: 1px solid #d0d7de;
 }
 
 .window-dots {
@@ -810,7 +812,7 @@ ul li a:hover {
 }
 
 .code-title {
-    color: #858585;
+    color: #57606a;
 
     font-family: monospace;
     font-size: 13px;
@@ -829,12 +831,16 @@ ul li a:hover {
     white-space: nowrap;
 }
 
+.code-body {
+    overflow-x: auto;
+}
+
 .line-number {
     width: 45px;
     margin-right: 15px;
 
     text-align: right;
-    color: #454545;
+    color: #8c959f;
 
     user-select: none;
 }
@@ -852,43 +858,43 @@ ul li a:hover {
 /* Syntax colors */
 
 .syntax-keyword {
-    color: #c586c0;
+    color: #af00db;
 }
 
 .syntax-variable {
-    color: #9cdcfe;
+    color: #001080;
 }
 
 .syntax-property {
-    color: #9cdcfe;
+    color: #0451a5;
 }
 
 .syntax-string {
-    color: #ce9178;
+    color: #a31515;
 }
 
 .syntax-number {
-    color: #b5cea8;
+    color: #098658;
 }
 
 .syntax-function {
-    color: #dcdcaa;
+    color: #795e26;
 }
 
 .syntax-boolean {
-    color: #569cd6;
+    color: #0000ff;
 }
 
 .syntax-operator {
-    color: #d4d4d4;
+    color: #383a42;
 }
 
 .syntax-bracket {
-    color: #ffd700;
+    color: #0431fa;
 }
 
 .syntax-comment {
-    color: #6a9955;
+    color: #008000;
 }
 
 
@@ -896,7 +902,7 @@ ul li a:hover {
     width: 6px;
     height: 16px;
     display: block;
-    background-color: #34e84f;
+    background-color: #1f6feb;
     animation: cursor-blink 1s linear infinite;
 }
 
