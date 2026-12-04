@@ -249,12 +249,12 @@
     <section id="about" class="about">
         <div class="section-stuffs flex">
 
-            <h2 class="heading">About Me </h2>
+            <h2 class="heading reveal">About Me </h2>
         </div>
 
         <div class="about-grid">
             <div class="about-left">
-                <div class="about-card">
+                <div class="about-card reveal">
 
                     <img src="ankeet_profile.jpg"
                         alt="Ankit Neupane, web developer and designer from Nepal" class="image">
@@ -274,7 +274,7 @@
                     </div>
                 </div>
             </div>
-            <div class="about-right flex">
+            <div class="about-right flex reveal">
                 <p class="about-intro">I'm a <span class="prim-color-2"> Web Developer</span> and a <span
                         class="prim-color-2 script">Designer</span> who turns ideas into clean, responsive and
                     interactive websites.</p>
@@ -321,10 +321,10 @@
 
         <div class="service-stuff flex">
 
-            <h2 class="heading">Services</h2>
+            <h2 class="heading reveal">Services</h2>
 
             <div class="main-service-grid">
-                <div class="service-card flex">
+                <div class="service-card flex reveal">
                     <div class="num">01</div>
                     <p class="service-title">Web Design</p>
                     <p class="service-para">Modern, responsive, and user-focused websites designed to look clean and
@@ -337,7 +337,7 @@
                     </div>
                 </div>
 
-                <div class="service-card flex">
+                <div class="service-card flex reveal">
                     <div class="num">02</div>
                     <p class="service-title">Full Stack Development</p>
                     <p class="service-para">Complete web applications with interactive frontends, APIs, backend logic,
@@ -350,7 +350,7 @@
                     </div>
                 </div>
 
-                <div class="service-card flex">
+                <div class="service-card flex reveal">
                     <div class="num">03</div>
                     <p class="service-title">Deployment</p>
                     <p class="service-para">Taking your website from local development to a live, production-ready
@@ -363,7 +363,7 @@
                     </div>
                 </div>
 
-                <div class="service-card flex">
+                <div class="service-card flex reveal">
                     <div class="num">04</div>
                     <p class="service-title">Maintenance</p>
                     <p class="service-para">Ongoing updates, bug fixes, performance improvements, and technical support
@@ -384,7 +384,7 @@
 
     <section class="works" id="work">
         <div class="section-stuffs flex">
-            <h2 class="heading">SELECTED WORK</h2>
+            <h2 class="heading reveal">SELECTED WORK</h2>
         </div>
 
 
@@ -392,7 +392,7 @@
 
         <div class="main-works-div">
 
-            <div class="work-card flex">
+            <div class="work-card flex reveal">
                 <div class="work-image">
                     <span class="work-num">01</span>
                 </div>
@@ -417,7 +417,7 @@
 
 
 
-            <div class="work-card flex">
+            <div class="work-card flex reveal">
                 <div class="work-image">
                     <span class="work-num">03</span>
 
@@ -456,7 +456,7 @@
         <div class="contact-block flex">
 
             <div class="main-contact-grid">
-                <div class="contact-left">
+                <div class="contact-left reveal">
                     <p class="label"><span></span> LET'S CONNECT</p>
                     <div class="contact-title">Get in Touch <span>.</span></div>
                     <p class="contact-para">Have a project in mind or just want to say hello? My inbox is always open.
@@ -491,7 +491,7 @@
                     </div>
                 </div>
 
-                <div class="contact-right">
+                <div class="contact-right reveal">
                     <form class="contact-form" id="contact-form">
                         <!-- Web3Forms hidden config fields -->
                         <input type="hidden" name="access_key" value="299ed53f-010d-4c7f-be63-4b18f2a65117">
@@ -541,7 +541,7 @@
             <span class="pl-dot"></span>
             <span class="pl-dot"></span>
         </div>
-        <div class="parallax-content">
+        <div class="parallax-content reveal">
             <p class="parallax-tag">Let's build something great together</p>
             <h2 class="parallax-title">Ready to start your<br>next <span>project</span>?</h2>
             <a href="#contact" class="parallax-btn">Get in Touch <i class="fa-solid fa-arrow-right"></i></a>
@@ -556,7 +556,7 @@
     <!-- footer  -->
 
     <footer class="footer">
-        <div class="footer-top flex">
+        <div class="footer-top flex reveal">
             <a href="#home" class="footer-logo">mr. <span>ankit</span>neupane</a>
 
             <ul class="footer-nav">
@@ -579,7 +579,7 @@
 
         <div class="footer-separator"></div>
 
-        <div class="footer-bottom flex">
+        <div class="footer-bottom flex reveal">
             <p class="copyright">© <span id="year"></span> mr.ankitneupane. All rights reserved.</p>
 
         </div>
@@ -594,6 +594,31 @@
     <script>
         const navbar = document.getElementById("navbar")
         const menu = document.getElementById("menu")
+
+        document.documentElement.classList.add("js-reveal")
+        const revealElements = document.querySelectorAll(".reveal")
+
+        if ("IntersectionObserver" in window) {
+            const revealObserver = new IntersectionObserver(function (entries, observer) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible")
+                        observer.unobserve(entry.target)
+                    }
+                })
+            }, {
+                threshold: 0.15,
+                rootMargin: "0px 0px -40px 0px"
+            })
+
+            revealElements.forEach(function (element) {
+                revealObserver.observe(element)
+            })
+        } else {
+            revealElements.forEach(function (element) {
+                element.classList.add("is-visible")
+            })
+        }
 
         menu.addEventListener("click", function (event) {
             navbar.classList.toggle("nav-active")
@@ -630,6 +655,58 @@
         }
         change();
 
+
+
+        // Cycle through the service cards while the section is on screen.
+        const servicesSection = document.getElementById("services")
+        const serviceCards = Array.from(servicesSection.querySelectorAll(".service-card"))
+        const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+        if (serviceCards.length > 1 && !prefersReducedMotion) {
+            let activeServiceIndex = -1
+            let serviceCycleTimer = null
+
+            function activateNextServiceCard() {
+                serviceCards.forEach(function (card) {
+                    card.classList.remove("is-auto-hover")
+                })
+
+                activeServiceIndex = (activeServiceIndex + 1) % serviceCards.length
+                serviceCards[activeServiceIndex].classList.add("is-auto-hover")
+            }
+
+            function startServiceCycle() {
+                if (serviceCycleTimer !== null) return
+
+                activateNextServiceCard()
+                serviceCycleTimer = window.setInterval(activateNextServiceCard, 10000)
+            }
+
+            function stopServiceCycle() {
+                window.clearInterval(serviceCycleTimer)
+                serviceCycleTimer = null
+                serviceCards.forEach(function (card) {
+                    card.classList.remove("is-auto-hover")
+                })
+            }
+
+            servicesSection.addEventListener("pointerenter", stopServiceCycle)
+            servicesSection.addEventListener("pointerleave", startServiceCycle)
+
+            if ("IntersectionObserver" in window) {
+                const servicesObserver = new IntersectionObserver(function (entries) {
+                    if (entries[0].isIntersecting) {
+                        startServiceCycle()
+                    } else {
+                        stopServiceCycle()
+                    }
+                }, { threshold: 0.1 })
+
+                servicesObserver.observe(servicesSection)
+            } else {
+                startServiceCycle()
+            }
+        }
 
         // footer year
         document.getElementById("year").textContent = new Date().getFullYear();

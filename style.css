@@ -116,6 +116,44 @@ body {
     background-color: #ffffff;
 }
 
+:where(.js-reveal) .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+:where(.js-reveal) .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.service-card.reveal:nth-child(2),
+.work-card.reveal:nth-child(2) {
+    transition-delay: 0.12s;
+}
+
+.service-card.reveal:nth-child(3) {
+    transition-delay: 0.24s;
+}
+
+.service-card.reveal:nth-child(4) {
+    transition-delay: 0.36s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .about-card.reveal,
+    .service-card.reveal,
+    .work-card.reveal {
+        transition: none;
+    }
+}
+
 
 
 ::-webkit-scrollbar {
@@ -318,11 +356,13 @@ header {
 }
 
 .navbar.scrolled {
-    background-color: #eaf4ff;
+    background-color: rgba(234, 244, 255, 0.82);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
 }
 
 .navbar.nav-active {
-    height: 65vh;
+    height: 75vh;
 }
 
 .top {
@@ -931,7 +971,7 @@ ul li a:hover {
     background-color: #ffffff;
     overflow: hidden;
     margin-bottom: var(--space-10);
-    transition: 0.3s linear;
+    transition: opacity 0.65s ease, transform 0.3s linear, box-shadow 0.3s linear;
 
 }
 
@@ -1095,6 +1135,7 @@ ul li a:hover {
     place-items: center;
 
     transition:
+        opacity 0.65s ease,
         transform 0.35s ease,
         border-color 0.35s ease,
         box-shadow 0.35s ease,
@@ -1113,7 +1154,8 @@ ul li a:hover {
     background-color: #f6f3e7;
 }
 
-.service-card:hover {
+.service-card:hover,
+.service-card.is-auto-hover {
     transform: translateY(-4px);
     height: 400px;
     border-color: var(--color-primary);
@@ -1160,7 +1202,8 @@ ul li a:hover {
     100% { transform: translateY(-30px); }
 }
 
-.service-card:hover::before {
+.service-card:hover::before,
+.service-card.is-auto-hover::before {
     opacity: 0;
 }
 
@@ -1183,7 +1226,8 @@ ul li a:hover {
         transform 0.5s ease;
 }
 
-.service-card:hover .num {
+.service-card:hover .num,
+.service-card.is-auto-hover .num {
     opacity: 1;
     visibility: visible;
 }
@@ -1208,7 +1252,8 @@ ul li a:hover {
         transform 0.45s ease;
 }
 
-.service-card:hover .service-title {
+.service-card:hover .service-title,
+.service-card.is-auto-hover .service-title {
     color: var(--color-success);
 }
 
@@ -1239,7 +1284,8 @@ ul li a:hover {
         transform 0.45s ease 0.05s;
 }
 
-.service-card:hover .service-para {
+.service-card:hover .service-para,
+.service-card.is-auto-hover .service-para {
     opacity: 1;
     visibility: visible;
 }
@@ -1268,7 +1314,8 @@ ul li a:hover {
         transform 0.45s ease 0.1s;
 }
 
-.service-card:hover .service-skills {
+.service-card:hover .service-skills,
+.service-card.is-auto-hover .service-skills {
     opacity: 1;
     visibility: visible;
 }
@@ -1369,6 +1416,7 @@ ul li a:hover {
     background-color: #ffffff;
 
     transition:
+        opacity 0.65s ease,
         transform 0.3s ease,
         border-color 0.3s ease,
         box-shadow 0.3s ease;
